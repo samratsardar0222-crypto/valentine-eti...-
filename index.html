@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ETI</title>
+
+<style>
+/* আপনার মূল CSS হুবহু এক রাখা হয়েছে */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: black; 
+  overflow:hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== STARS BACKDROP ===== */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle var(--duration) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* ===== JUNGLE ===== */
+.jungle{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:120px;
+  display:flex;
+  justify-content:space-evenly;
+  z-index: 10;
+}
+.tree{width:50px;height:120px;position:relative;}
+.leaf{
+  width:60px;height:60px;
+  background:radial-gradient(circle,#00ff66,#053a1a);
+  border-radius:50%;
+  position:absolute;top:0;left:-5px;
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+}
+.trunk{
+  width:18px;height:70px;
+  background:#3d1f08;
+  position:absolute;bottom:0;left:16px;
+}
+
+/* ===== BIRDS ===== */
+.bird{
+  position:absolute;
+  font-size:28px;
+  bottom:90px;
+  z-index: 5;
+  animation:fly 10s linear forwards;
+}
+@keyframes fly{
+  0%{transform:translate(0,0);}
+  100%{transform:translate(var(--x), -800px);opacity:0;}
+}
+
+/* ===== TEXT ===== */
+.text{
+  position:absolute;
+  top:15%;
+  width:100%;
+  text-align:center;
+  font-size:38px;
+  font-weight:700;
+  color:white;
+  opacity:0;
+  z-index: 20;
+  animation:showText 2s ease forwards;
+  animation-delay:6.8s;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+.text span{
+  color:#FFD700;
+  text-shadow:0 0 20px #ff0000, 0 0 40px #ff0000;
+}
+@keyframes showText{to{opacity:1;}}
+
+/* ===== FIXED MAIN HEART ===== */
+.heart {
+  position: absolute;
+  top: 50%; left: 50%;
+  --size: 140px; 
+  width: var(--size);
+  height: var(--size);
+  background: #ff2b2b;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  box-shadow: 0 0 60px #ff0000;
+  opacity: 0;
+  z-index: 15;
+  animation: heartShow 1.5s ease forwards 6.5s, heartBeat 1.2s infinite 8s;
+}
+
+.heart::before, .heart::after {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: #ff2b2b;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: calc(var(--size) / -2); 
+  left: 0;
+}
+
+.heart::after {
+  left: calc(var(--size) / 2); 
+  top: 0;
+}
+
+@keyframes heartShow{to{opacity:1;}}
+@keyframes heartBeat {
+  0% { transform: translate(-50%,-50%) rotate(-45deg) scale(1); }
+  15% { transform: translate(-50%,-50%) rotate(-45deg) scale(1.15); }
+  30% { transform: translate(-50%,-50%) rotate(-45deg) scale(1); }
+  45% { transform: translate(-50%,-50%) rotate(-45deg) scale(1.1); }
+  100% { transform: translate(-50%,-50%) rotate(-45deg) scale(1); }
+}
+
+/* ===== PETALS ===== */
+.petal {
+  position: absolute;
+  background: #ff3333;
+  border-radius: 150% 0 150% 0;
+  opacity: 0.8;
+  z-index: 2;
+  animation: petalFall linear infinite;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ===== GLASS HEARTS ===== */
+.heart-container{
+  position:absolute;
+  top:-150px;
+  z-index: 12;
+  will-change:transform;
+  animation:fallDown linear forwards;
+}
+.glass-heart{
+  width:110px;height:100px;
+  background:rgba(255, 255, 255, 0.05); 
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+  clip-path:path('M50 13 C 50 13, 40 0, 23 0 C 10 0, 0 10, 0 27 C 0 47, 20 63, 50 86 C 80 63, 100 47, 100 27 C 100 10, 90 0, 77 0 C 60 0, 50 13, 50 13');
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:subtleSway 3s ease-in-out infinite;
+}
+.inner-heart{
+  width:24px;height:22px;
+  clip-path:path('M11 3.3 C 11 3.3, 8.8 0, 4.4 0 C 2.2 0, 0 2.2, 0 5.5 C 0 9.9, 4.4 14.3, 11 18.7 C 17.6 14.3, 22 9.9, 22 5.5 C 22 2.2, 19.8 0, 17.6 0 C 13.2 0, 11 3.3, 11 3.3');
+}
+.love-text{
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  margin-top: 5px;
+  text-shadow:0 0 8px #fff;
+  text-align:center;
+}
+
+@keyframes fallDown{
+  0%{transform:translateY(0); opacity:0;}
+  10%, 90%{opacity:1;}
+  100%{transform:translateY(120vh); opacity:0;}
+}
+@keyframes subtleSway{
+  0%,100%{transform:translateX(0) rotate(-3deg);}
+  50%{transform:translateX(10px) rotate(3deg);}
+}
+
+/* =========================================
+   FIXED: MESSAGE OVERLAY 
+   ========================================= */
+#final-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: black;
+  z-index: 9999; /* একদম উপরে থাকবে */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease;
+  padding: 20px;
+  text-align: center;
+}
+
+.romantic-text {
+  color: white;
+  width: 90%;
+}
+
+.highlight {
+  color: #FFD700;
+  font-size: 24px;
+  margin-bottom: 20px;
+  display: block;
+  text-shadow: 0 0 10px #ff0000;
+}
+
+#msg2 {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+.love-you-last {
+  color: #ff2b2b;
+  font-size: 22px;
+  font-weight: bold;
+  margin-top: 25px;
+  display: block;
+}
+
+@media(max-width:600px){
+  .text{font-size:28px;}
+  .heart{ --size: 100px; } 
+}
+</style>
+</head>
+
+<body>
+
+<div class="text">Happy Valentine’s Day <br><span>ETI ❤️</span></div>
+<div class="heart"></div>
+<div class="jungle" id="jungle"></div>
+
+<div id="final-overlay">
+  <div class="romantic-text">
+    <span class="highlight" id="msg1"></span>
+    <p id="msg2"></p>
+    <span class="love-you-last" id="msg3"></span>
+  </div>
+</div>
+
+<script>
+/* আপনার মূল JavaScript কোড হুবহু এক */
+for(let i=0; i<120; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.width = star.style.height = Math.random() * 2.5 + "px";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.setProperty("--duration", (Math.random() * 3 + 1.5) + "s");
+  document.body.appendChild(star);
+}
+
+function createPetal() {
+  let petal = document.createElement("div");
+  petal.className = "petal";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.width = petal.style.height = (Math.random() * 12 + 8) + "px";
+  petal.style.animationDuration = (Math.random() * 4 + 4) + "s";
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 8000);
+}
+setInterval(createPetal, 400);
+
+const jungle=document.getElementById("jungle");
+for(let i=0;i<8;i++){
+  let t=document.createElement("div");
+  t.className="tree";
+  t.innerHTML='<div class="leaf"></div><div class="trunk"></div>';
+  jungle.appendChild(t);
+}
+
+setTimeout(()=>{
+  for(let i=0;i<35;i++){
+    let bird=document.createElement("div");
+    bird.className="bird";
+    bird.innerHTML="🕊️";
+    bird.style.left=Math.random()*innerWidth+"px";
+    bird.style.setProperty("--x",(Math.random()*600-300)+"px");
+    bird.style.animationDelay=(Math.random()*3)+"s";
+    document.body.appendChild(bird);
+  }
+
+  const columns=[15,35,55,75,85];
+  function createGlassHeart(){
+    const c=document.createElement("div");
+    c.className="heart-container";
+    c.style.left=columns[Math.floor(Math.random()*columns.length)]+"vw";
+    c.style.animationDuration=(12+Math.random()*4)+"s";
+    const g=document.createElement("div");
+    g.className="glass-heart";
+    const i=document.createElement("div");
+    i.className="inner-heart";
+    i.style.background=["#ff007f","#ff3f3f","#ff1493"][Math.floor(Math.random()*3)];
+    const t=document.createElement("div");
+    t.className="love-text";
+    t.innerHTML="I Love You<br>Eti";
+    g.append(i,t);
+    c.appendChild(g);
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),16000);
+  }
+  setInterval(createGlassHeart, 2500);
+}, 1000);
+
+/* =========================================
+   TYPEWRITER LOGIC 
+   ========================================= */
+function typeWriter(text, elementId, speed, callback) {
+  let i = 0;
+  const element = document.getElementById(elementId);
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    } else if (callback) {
+      callback();
+    }
+  }
+  type();
+}
+
+// এখন ১২ সেকেন্ড পর মেসেজ আসবে (আগে ১৮ সেকেন্ড ছিল)
+setTimeout(() => {
+  const overlay = document.getElementById('final-overlay');
+  overlay.style.visibility = "visible";
+  overlay.style.opacity = "1";
+
+  // টাইটেল থেকে টাইপিং শুরু হবে
+  setTimeout(() => {
+    typeWriter("Happy Valentine’s Day ETI ❤️", "msg1", 80, () => {
+      typeWriter("তুই আমার জীবনের সেই পরিপূর্ণতা, যাকে আমি সারা জীবন আমার পাশে রাখতে চাই............🍁🍂", "msg2", 100, () => {
+        typeWriter("Love you eti babe 😘😘", "msg3", 100);
+      });
+    });
+  }, 500);
+}, 12000); 
+
+</script>
+
+</body>
+</html>
